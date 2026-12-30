@@ -7,57 +7,86 @@
     <link rel="stylesheet" href="options.css" />
   </head>
   <body>
-    <header>
-      <h1><small>KhietLabs</small> DownloadOrganizer</h1>
+    <header class="topbar">
+      <div class="brand-wrap">
+        <span class="kicker">KHIETLABS · LOCAL SECURITY &amp; ROUTING v0.3</span>
+        <h1>DownloadOrganizer</h1>
+      </div>
       <select id="lang" aria-label="Language / Ngôn ngữ">
         <option value="en">English</option>
         <option value="vi">Tiếng Việt</option>
       </select>
     </header>
     <main>
-      <label class="enable"
-        ><input type="checkbox" id="enabled" /><span data-i="enabled"></span
-      ></label>
-      <label class="enable"
-        ><input type="checkbox" id="quarantine" checked /><span
-          data-i="quarantine"
-        ></span
-      ></label>
-      <p data-i="help"></p>
+      <div class="toggles-grid">
+        <label class="toggle-card">
+          <input type="checkbox" id="enabled" />
+          <div>
+            <strong data-i="enabled"></strong>
+            <span class="sub" data-i="help"></span>
+          </div>
+        </label>
+        <label class="toggle-card shield-card">
+          <input type="checkbox" id="quarantine" checked />
+          <div>
+            <strong data-i="quarantine"></strong>
+            <span class="sub" data-i="quarantineSub"></span>
+          </div>
+        </label>
+      </div>
+
       <form id="editor" autocomplete="off">
-        <section>
-          <h2 data-i="preview"></h2>
+        <section class="sim-card">
+          <div class="sim-header">
+            <h2 data-i="preview"></h2>
+            <div class="chips">
+              <span class="chip-label" data-i="quickTest"></span>
+              <button type="button" class="chip" data-fn="Q4-Security-Audit.pdf" data-url="https://docs.cloudflare.com/reports/Q4-Security-Audit.pdf">📄 PDF</button>
+              <button type="button" class="chip" data-fn="Architecture-Diagram.webp" data-url="https://github.com/KhietLabs/assets/Architecture-Diagram.webp">🖼️ Image</button>
+              <button type="button" class="chip" data-fn="KhietLabs-Release-v0.3.0.zip" data-url="https://github.com/KhietLabs/releases/KhietLabs-Release-v0.3.0.zip">📦 ZIP</button>
+              <button type="button" class="chip chip-danger" data-fn="Invoice-2026.pdf.exe" data-url="https://mail-cdn.example.net/attachments/Invoice-2026.pdf.exe">⚠️ .pdf.exe</button>
+            </div>
+          </div>
           <div class="inputs">
-            <label
-              ><span data-i="sample"></span
-              ><input id="sample" value="report.pdf"
-            /></label>
-            <label
-              ><span data-i="address"></span
-              ><input
+            <label>
+              <span data-i="sample"></span>
+              <input id="sample" value="Q4-Security-Audit.pdf" />
+            </label>
+            <label>
+              <span data-i="address"></span>
+              <input
                 id="address"
-                value="https://example.org/report.pdf"
+                value="https://docs.cloudflare.com/reports/Q4-Security-Audit.pdf"
                 type="text"
                 inputmode="url"
-            /></label>
+              />
+            </label>
           </div>
-          <output id="result"></output>
+          <div id="simBox" class="sim-output">
+            <span class="sim-prefix">Downloads /</span>
+            <output id="result"></output>
+          </div>
           <p id="match" role="status"></p>
         </section>
-        <h2 data-i="rules"></h2>
+
+        <div class="rules-head">
+          <h2 data-i="rules"></h2>
+        </div>
         <ol id="rules"></ol>
-        <footer>
-          <button type="button" id="add" data-i="add"></button
-          ><button type="button" id="reset" data-i="reset"></button
-          ><button type="button" id="exportBtn" data-i="exportJson"></button
-          ><button type="button" id="importBtn" data-i="importJson"></button
-          ><input
+
+        <footer class="action-bar">
+          <button type="button" id="add" data-i="add"></button>
+          <button type="button" id="reset" data-i="reset"></button>
+          <button type="button" id="exportBtn" data-i="exportJson"></button>
+          <button type="button" id="importBtn" data-i="importJson"></button>
+          <input
             id="importFile"
             type="file"
             accept=".json,application/json"
             hidden
-          /><button id="save" data-i="save"></button
-          ><span id="notice" role="status"></span>
+          />
+          <span id="notice" role="status"></span>
+          <button id="save" data-i="save"></button>
         </footer>
       </form>
     </main>

@@ -9,9 +9,14 @@ import {
 const words = {
   enabled: ["Organize new downloads", "Sắp xếp tệp tải xuống mới"],
   quarantine: [
-    "Quarantine disguised double-extension executables (e.g. invoice.pdf.exe → Quarantine/)",
-    "Cô lập tệp thực thi giả dạng hai đuôi (ví dụ invoice.pdf.exe → Quarantine/)",
+    "Malware Double-Extension Quarantine Shield",
+    "Lá chắn cô lập tệp thực thi giả dạng hai đuôi",
   ],
+  quarantineSub: [
+    "Automatically isolates disguised executables (e.g. invoice.pdf.exe, photo.jpg.scr) into Quarantine/VERIFY-* before normal rules run.",
+    "Tự động cô lập tệp thực thi ngụy trang (như invoice.pdf.exe, photo.jpg.scr) vào Quarantine/VERIFY-* trước khi chạy quy tắc thường.",
+  ],
+  quickTest: ["Test scenario:", "Thử kịch bản:"],
   help: [
     "The first matching rule wins. Use subfolders inside Downloads. The browser keeps both files on a name collision. Save to apply your changes.",
     "Áp dụng quy tắc đầu tiên khớp với tệp. Dùng thư mục con trong Tải xuống. Trình duyệt giữ cả hai tệp nếu trùng tên. Nhấn Lưu để áp dụng.",
@@ -83,6 +88,7 @@ function preview() {
       $("quarantine").checked,
     );
     $("result").textContent = result?.filename || t("unchanged");
+    if ($("simBox")) $("simBox").dataset.quarantine = String(Boolean(quarantined));
     const notes = [];
     if (!$("enabled").checked) notes.push(t("inactive"));
     if (quarantined) {
@@ -179,6 +185,13 @@ $("lang").onchange = () => {
 $("enabled").onchange = dirty;
 $("quarantine").onchange = dirty;
 $("address").oninput = $("sample").oninput = preview;
+document.querySelectorAll("[data-fn]").forEach((chip) => {
+  chip.onclick = () => {
+    $("sample").value = chip.dataset.fn;
+    $("address").value = chip.dataset.url;
+    preview();
+  };
+});
 $("add").onclick = () => {
   rules.push({ suffixes: "", host: "", contains: "", folder: "", prefix: "" });
   render();

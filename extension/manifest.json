@@ -7,7 +7,7 @@
     "128": "icons/128.png"
   },
   "name": "KhietLabs DownloadOrganizer",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "homepage_url": "https://khietlabs.github.io/downloadorganizer/",
   "description": "Preview deterministic routing rules, quarantine disguised double-extension executables, and sort downloads locally.",
   "permissions": ["storage", "downloads"],
