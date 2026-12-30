@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>KhietLabs DownloadOrganizer</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <header>
+      <h1><small>KhietLabs</small> DownloadOrganizer</h1>
+      <select id="lang" aria-label="Language / Ngôn ngữ">
+        <option value="en">English</option>
+        <option value="vi">Tiếng Việt</option>
+      </select>
+    </header>
+    <main>
+      <label class="enable"
+        ><input type="checkbox" id="enabled" /><span data-i="enabled"></span
+      ></label>
+      <p data-i="help"></p>
+      <form id="editor" autocomplete="off">
+        <section>
+          <h2 data-i="preview"></h2>
+          <div class="inputs">
+            <label
+              ><span data-i="sample"></span
+              ><input id="sample" value="report.pdf"
+            /></label>
+            <label
+              ><span data-i="address"></span
+              ><input
+                id="address"
+                value="https://example.org/report.pdf"
+                type="text"
+                inputmode="url"
+            /></label>
+          </div>
+          <output id="result"></output>
+          <p id="match" role="status"></p>
+        </section>
+        <h2 data-i="rules"></h2>
+        <ol id="rules"></ol>
+        <footer>
+          <button type="button" id="add" data-i="add"></button
+          ><button type="button" id="reset" data-i="reset"></button
+          ><button id="save" data-i="save"></button
+          ><span id="notice" role="status"></span>
+        </footer>
+      </form>
+    </main>
+    <script type="module" src="options.mjs"></script>
+  </body>
+</html>

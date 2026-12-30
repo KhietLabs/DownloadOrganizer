@@ -1,0 +1,5 @@
+# DownloadOrganizer privacy / Quyền riêng tư
+
+The browser supplies download metadata to the extension when determining a filename. The extension examines the proposed filename, final download address, private mode flag and initiating extension ID locally. It uses local storage for your rules, language preference, activation setting and revision ID. The preview inputs are processed in the settings page. The extension keeps no download history, sends no URLs to an external service and has no analytics. Your browser maintains its own download history. Uninstalling clears the extension preferences. Downloaded files stay where the browser saved them.
+
+Tiện ích xử lý tên tệp và địa chỉ tải trên máy. Các quy tắc, ngôn ngữ, trạng thái bật tắt và mã phiên bản cấu hình được lưu cục bộ. Tên và địa chỉ bạn nhập để xem trước được xử lý trong trang cài đặt. Tiện ích không lưu lịch sử tải, không gửi địa chỉ tải đến dịch vụ bên ngoài. Gỡ tiện ích sẽ xóa cấu hình. Các tệp đã tải vẫn ở vị trí mà trình duyệt đã lưu.
