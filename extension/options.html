@@ -18,6 +18,11 @@
       <label class="enable"
         ><input type="checkbox" id="enabled" /><span data-i="enabled"></span
       ></label>
+      <label class="enable"
+        ><input type="checkbox" id="quarantine" checked /><span
+          data-i="quarantine"
+        ></span
+      ></label>
       <p data-i="help"></p>
       <form id="editor" autocomplete="off">
         <section>
@@ -44,7 +49,14 @@
         <footer>
           <button type="button" id="add" data-i="add"></button
           ><button type="button" id="reset" data-i="reset"></button
-          ><button id="save" data-i="save"></button
+          ><button type="button" id="exportBtn" data-i="exportJson"></button
+          ><button type="button" id="importBtn" data-i="importJson"></button
+          ><input
+            id="importFile"
+            type="file"
+            accept=".json,application/json"
+            hidden
+          /><button id="save" data-i="save"></button
           ><span id="notice" role="status"></span>
         </footer>
       </form>

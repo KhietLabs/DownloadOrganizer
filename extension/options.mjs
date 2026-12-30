@@ -1,6 +1,17 @@
-import { previewRoute, validate, defaultRules } from "./route.mjs";
+import {
+  previewRoute,
+  validate,
+  defaultRules,
+  encodeRulesBackup,
+  decodeRulesBackup,
+  BACKUP_LIMIT,
+} from "./route.mjs";
 const words = {
   enabled: ["Organize new downloads", "Sắp xếp tệp tải xuống mới"],
+  quarantine: [
+    "Quarantine disguised double-extension executables (e.g. invoice.pdf.exe → Quarantine/)",
+    "Cô lập tệp thực thi giả dạng hai đuôi (ví dụ invoice.pdf.exe → Quarantine/)",
+  ],
   help: [
     "The first matching rule wins. Use subfolders inside Downloads. The browser keeps both files on a name collision. Save to apply your changes.",
     "Áp dụng quy tắc đầu tiên khớp với tệp. Dùng thư mục con trong Tải xuống. Trình duyệt giữ cả hai tệp nếu trùng tên. Nhấn Lưu để áp dụng.",
@@ -19,9 +30,16 @@ const words = {
   remove: ["Remove", "Xóa"],
   add: ["Add rule", "Thêm quy tắc"],
   reset: ["Restore defaults", "Đặt lại mặc định"],
+  exportJson: ["Export JSON", "Xuất JSON"],
+  importJson: ["Import JSON", "Nhập JSON"],
   save: ["Save", "Lưu"],
   unchanged: ["Use browser defaults", "Dùng mặc định của trình duyệt"],
   saved: ["Changes saved", "Đã lưu thay đổi"],
+  imported: ["Imported rules — click Save to apply", "Đã nạp quy tắc — nhấn Lưu để áp dụng"],
+  quarantinedNote: [
+    "Security guard · Disguised double-extension executable isolated in Quarantine/",
+    "Cảnh báo bảo mật · Tệp thực thi giả dạng hai đuôi được cô lập vào Quarantine/",
+  ],
   invalid: [
     "Check the extensions, exact host and relative folder for each rule.",
     "Kiểm tra đuôi tệp, máy chủ và thư mục tương đối của từng quy tắc.",
@@ -59,15 +77,18 @@ function preview() {
   $("rules").querySelector("[data-winner]")?.removeAttribute("data-winner");
   try {
     const draft = validate(rules);
-    const { result, matches } = previewRoute(
+    const { result, matches, quarantined } = previewRoute(
       { filename: $("sample").value, url: $("address").value },
       draft,
+      $("quarantine").checked,
     );
     $("result").textContent = result?.filename || t("unchanged");
     const notes = [];
     if (!$("enabled").checked) notes.push(t("inactive"));
-    if (result) {
-      $("rules").children[matches[0]].setAttribute("data-winner", "");
+    if (quarantined) {
+      notes.push(t("quarantinedNote"));
+    } else if (result) {
+      $("rules").children[matches[0]]?.setAttribute("data-winner", "");
       notes.push(t("winner") + " #" + (matches[0] + 1));
       if (matches.length > 1)
         notes.push(
@@ -156,6 +177,7 @@ $("lang").onchange = () => {
   dirty();
 };
 $("enabled").onchange = dirty;
+$("quarantine").onchange = dirty;
 $("address").oninput = $("sample").oninput = preview;
 $("add").onclick = () => {
   rules.push({ suffixes: "", host: "", contains: "", folder: "", prefix: "" });
@@ -166,8 +188,41 @@ $("add").onclick = () => {
 $("reset").onclick = () => {
   rules = defaultRules();
   $("enabled").checked = false;
+  $("quarantine").checked = true;
   render();
   dirty();
+};
+$("exportBtn").onclick = () => {
+  try {
+    const json = encodeRulesBackup(rules, $("quarantine").checked);
+    const url = URL.createObjectURL(
+      new Blob([json], { type: "application/json" }),
+    );
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "downloadorganizer-rules.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 15000);
+  } catch {
+    $("notice").textContent = t("invalid");
+  }
+};
+$("importBtn").onclick = () => $("importFile").click();
+$("importFile").onchange = async () => {
+  const f = $("importFile").files?.[0];
+  $("importFile").value = "";
+  if (!f) return;
+  try {
+    if (f.size > BACKUP_LIMIT) throw Error("large");
+    const parsed = decodeRulesBackup(await f.text());
+    rules = parsed.rules;
+    $("quarantine").checked = parsed.quarantine;
+    render();
+    dirty();
+    $("notice").textContent = t("imported");
+  } catch {
+    $("notice").textContent = t("invalid");
+  }
 };
 $("editor").onsubmit = async (e) => {
   e.preventDefault();
@@ -180,6 +235,7 @@ $("editor").onsubmit = async (e) => {
   }
   const settings = {
     enabled: $("enabled").checked,
+    quarantine: $("quarantine").checked,
     lang: $("lang").value,
     rules: normalized,
     revision: crypto.randomUUID(),
@@ -204,7 +260,7 @@ $("editor").onsubmit = async (e) => {
 let settings,
   unavailable = false;
 $("editor").inert = true;
-$("enabled").disabled = $("lang").disabled = true;
+$("enabled").disabled = $("quarantine").disabled = $("lang").disabled = true;
 try {
   ({ settings } = await chrome.storage.local.get("settings"));
 } catch {
@@ -216,6 +272,7 @@ $("lang").value =
     ? "vi"
     : "en";
 $("enabled").checked = settings?.enabled === true;
+$("quarantine").checked = settings?.quarantine !== false;
 try {
   rules = validate(settings?.rules ?? defaultRules());
 } catch {
@@ -231,5 +288,5 @@ if (unavailable) {
     .querySelectorAll("button, input, select")
     .forEach((el) => (el.disabled = true));
 } else {
-  $("enabled").disabled = $("lang").disabled = false;
+  $("enabled").disabled = $("quarantine").disabled = $("lang").disabled = false;
 }

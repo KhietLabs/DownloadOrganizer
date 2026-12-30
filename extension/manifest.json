@@ -7,9 +7,9 @@
     "128": "icons/128.png"
   },
   "name": "KhietLabs DownloadOrganizer",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "homepage_url": "https://khietlabs.github.io/downloadorganizer/",
-  "description": "Preview rules for new downloads and route matching files into subfolders.",
+  "description": "Preview deterministic routing rules, quarantine disguised double-extension executables, and sort downloads locally.",
   "permissions": ["storage", "downloads"],
   "incognito": "not_allowed",
   "action": {
